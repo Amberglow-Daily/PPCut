@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PPCut</title>
+<link rel="icon" href="/static/icon.png">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<header id="topbar">
+  <div class="topbar-tools">
+    <div class="brand">
+      <span class="logo">✂</span>
+      <span class="title">PPCut</span>
+    </div>
+
+    <button id="btnOpen" class="btn primary" data-i18n="btnOpen">打开文件</button>
+    <button id="btnClear" class="btn" data-i18n="btnClear" data-i18n-title="btnClearTitle" title="清除当前文件，回到初始界面" disabled>清除</button>
+    <input type="file" id="fileInput" hidden
+           accept=".pdf,.png,.jpg,.jpeg,.webp,.bmp,.tif,.tiff">
+
+    <div class="divider"></div>
+
+    <button class="btn" id="btnAddV" data-i18n="btnAddV">＋ 竖线</button>
+    <button class="btn" id="btnAddH" data-i18n="btnAddH">＋ 横线</button>
+    <button class="btn crop-btn" id="btnCrop" data-i18n="btnCrop" data-i18n-title="btnCropTitle" title="自动检测并裁掉四周白边（按「选中页/仅当前页」范围决定作用页）">去白边</button>
+
+    <div class="divider"></div>
+
+    <label class="chk" data-i18n-title="chkAutoTitle" title="开启：每页自动去白边并居中切一刀成两块（各页独立）；关闭：手动切。可随时切换">
+      <input type="checkbox" id="chkAuto"> <span data-i18n="chkAuto">自动切</span>
+    </label>
+
+    <select id="watermarkMode" data-i18n-title="wmTitle" title="离线去水印 / 打印漂白（本地处理，不联网）">
+      <option value="off" data-i18n="wmOff">去水印：关</option>
+      <option value="light" data-i18n="wmLight">浅灰 · 柔和</option>
+      <option value="medium" data-i18n="wmMedium">浅灰 · 标准</option>
+      <option value="strong" data-i18n="wmStrong">浅灰 · 强力</option>
+      <option value="color" data-i18n="wmColor">彩色水印</option>
+      <option value="pdf_layer" data-i18n="wmPdfLayer">PDF 水印层</option>
+    </select>
+
+    <div class="divider"></div>
+
+    <select id="exportFill" data-i18n-title="fillTitle" title="输出纸张尺寸">
+      <option value="a4rot" data-i18n="fillA4Rot">A4 · 随纸最大化</option>
+      <option value="a4" data-i18n="fillA4">A4 · 留白居中</option>
+      <option value="a4crop" data-i18n="fillA4Crop">A4 · 撑满裁边</option>
+      <option value="keep" data-i18n="fillKeep">原始尺寸</option>
+    </select>
+    <select id="exportScope" data-i18n-title="scopeTitle" title="导出范围">
+      <option value="all" data-i18n="scopeAll">选中页</option>
+      <option value="current" data-i18n="scopeCurrent">仅当前页</option>
+    </select>
+    <select id="exportFormat" data-i18n-title="formatTitle" title="导出格式">
+      <option value="pdf" data-i18n="formatPdf">PDF（矢量）</option>
+      <option value="png" data-i18n="formatPng">PNG</option>
+    </select>
+    <label class="chk" data-i18n-title="chkPageNumTitle" title="导出/预览时，每页按顺序加页码（1、2、3…）">
+      <input type="checkbox" id="chkPageNum"> <span data-i18n="chkPageNum">页码</span>
+    </label>
+  </div>
+
+  <div class="topbar-actions">
+    <button id="btnPreview" class="btn" data-i18n="btnPreview">预览</button>
+    <button id="btnExport" class="btn export" data-i18n="btnExport">导出</button>
+    <select id="langSelect" class="lang-select" data-i18n-title="langTitle" title="界面语言" aria-label="Language">
+      <option value="zh-CN">简体中文</option>
+      <option value="zh-TW">繁體中文</option>
+      <option value="en">English</option>
+    </select>
+  </div>
+</header>
+
+<main>
+  <aside id="sidebar">
+    <div id="thumbBar" class="thumb-bar">
+      <label class="chk" data-i18n-title="chkAllPagesTitle" title="全选：所有页都参与切割/导出；取消则一页都不切">
+        <input type="checkbox" id="chkAllPages" checked> <span data-i18n="chkAllPages">全切</span>
+      </label>
+      <span id="selCount" class="sel-count"></span>
+    </div>
+    <div id="thumbs" class="thumbs"></div>
+    <div id="sidebarEmpty" class="sidebar-empty">
+      <div class="empty-icon">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+          <polyline points="14 2 14 8 20 8"/>
+        </svg>
+      </div>
+      <p data-i18n="sidebarEmpty">还没有打开文件</p>
+    </div>
+  </aside>
+
+  <section id="stage">
+    <div id="welcome" class="welcome">
+      <div class="welcome-inner">
+        <div class="welcome-icon">✂</div>
+        <h1 data-i18n="welcomeTitle">PPCut · 把一张大页面，切成任意几块</h1>
+        <p class="sub" data-i18n="welcomeSub">支持 PDF、扫描件、图片。所有处理都在本机完成，文件不会上传。</p>
+
+        <button id="btnOpenBig" class="btn primary big" data-i18n="btnOpenBig">选择文件</button>
+        <p class="drop-hint" data-i18n="dropHint">或者直接把文件拖进这个窗口</p>
+
+        <div class="tips">
+          <div class="tip" data-i18n-html="tip1"><b>拖动</b>切割线调整位置</div>
+          <div class="tip" data-i18n-html="tip2"><b>双击</b>线条删除它</div>
+          <div class="tip" data-i18n-html="tip3"><b>单击</b>某一格可以临时排除</div>
+          <div class="tip" data-i18n-html="tip4"><b>方向键</b>微调 1 点，按住 Shift 走 10 点</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="workspace" class="workspace hidden">
+      <div id="scrollArea" class="scroll-area">
+        <div id="rulerH" class="ruler ruler-h"><canvas></canvas></div>
+        <div id="rulerV" class="ruler ruler-v"><canvas></canvas></div>
+        <div id="pageBox" class="page-box">
+          <img id="pageImg" alt="页面预览" draggable="false">
+          <div id="cellsLayer" class="cells-layer"></div>
+          <div id="cropLayer" class="crop-layer"></div>
+          <div id="linesLayer" class="lines-layer"></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="statusbar" class="statusbar">
+      <span id="statFile" data-i18n="statNoFile">未打开文件</span>
+      <span class="stat-sep">·</span>
+      <span id="statPage">—</span>
+      <span class="stat-sep">·</span>
+      <span id="statCursor">—</span>
+      <span class="spacer"></span>
+      <span id="statHint" class="hint" data-i18n="statHint">双击线条可删除</span>
+    </div>
+  </section>
+</main>
+
+<div id="previewModal" class="modal hidden">
+  <div class="modal-card">
+    <div class="modal-head">
+      <span id="previewTitle" data-i18n="previewModalTitle">预览</span>
+      <span class="spacer"></span>
+      <button id="btnPreviewSave" class="btn export" data-i18n="btnPreviewSave">下载文件</button>
+      <button id="btnPreviewClose" class="btn ghost" data-i18n="btnPreviewClose">关闭</button>
+    </div>
+    <div id="previewGrid" class="preview-grid"></div>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script src="/static/i18n.js"></script>
+<script src="/static/app.js"></script>
+</body>
+</html>

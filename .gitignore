@@ -1,0 +1,46 @@
+# Build & packaging artifacts
+build/
+dist/
+*.exe
+*.zip
+*.spec.bak
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.Python
+.venv/
+venv/
+env/
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Temporary uploads / test outputs
+*.tmp
+*.log
+
+# 绝不提交：用户文档、试卷、扫描件（版权风险）
+*.pdf
+*.docx
+*.doc
+samples/
+testdata/
+*.jpg
+*.jpeg
+*.webp
+*.bmp
+*.tif
+*.tiff
+# 但界面图标与文档截图要保留
+!web/icon.png
+!icon.ico
+!docs/*.png
+!docs/*.jpg
+!docs/*.webp

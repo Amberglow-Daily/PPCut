@@ -1,0 +1,5 @@
+pypdfium2
+pypdf
+pillow
+numpy
+pywebview
