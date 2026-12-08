@@ -8,20 +8,11 @@ An **offline**, local **PDF & image free-cut** tool for **A4 printing**: drag an
 
 ---
 
-## Open-core scope and future Pro
+## License
 
-This repository is the **PPCut Community (free) core**, licensed under **MIT**. You may use, modify, and redistribute it, including commercially.
+**MIT** — free to use, modify, and share (including commercially). See [LICENSE](LICENSE).
 
-To keep the project sustainable:
-
-- Features **in this repo** stay free and open source
-- **Future Pro / paid features** (if any; details later) are **not in this repository** and will use a **separate commercial license**
-- Please do not use the **PPCut** name or branding in a way that implies an official Pro build when redistributing forks
-- Issues and PRs that improve the free core are welcome
-
-In short: **the core is open; paid capabilities, if added later, ship as a separate product line.**
-
-See also [OPEN_CORE.md](OPEN_CORE.md).
+This is a free personal tool I built for everyday printing chores. Issues and PRs are welcome.
 
 ## Why PPCut
 
