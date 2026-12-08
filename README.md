@@ -1,10 +1,13 @@
 ﻿# PPCut
 
-> [English README](README_EN.md)
+**中文 / English** · 完整英文说明见 [README_EN.md](README_EN.md)
 
 本地离线的 **PDF / 图片自由切割**工具：任意多条横竖线自由拖，一键切块，按 A4 打印导出。
 
-> ⚠️ 诚实说明：这是一个**个人项目**，大部分代码由 **AI 编程助手（Codex）** 辅助生成；我负责需求、判断、测试和发布。功能以实用为主，不追求「工业级」。
+An **offline** local **PDF & image free-cut** tool: drag any number of horizontal/vertical cut lines, split in one click, and export for **A4 printing**.
+
+> ⚠️ 诚实说明 / Note：这是一个**个人项目**，大部分代码由 **AI 编程助手**辅助生成；我负责需求、判断、测试和发布。功能以实用为主，不追求「工业级」。 / Personal project; much of the code was written with an AI coding assistant; I own the requirements, judgment, testing, and releases. Practical over “industrial-grade.”
+
 
 ---
 
